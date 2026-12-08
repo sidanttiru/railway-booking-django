@@ -2,6 +2,8 @@
 
 A complete Django railway booking application with server-rendered pages for customers, railway representatives, and administrators. The project implements the supplied **Online Railway Booking System: Django Outline** across all three work assignments.
 
+Live application: **https://railway-booking-django.vercel.app**. Demo credentials are supplied separately in `../ACCESS.md` and are excluded from version control and source archives.
+
 ## Stack
 
 - Python 3.13 and Django 5.2 LTS.
@@ -63,6 +65,7 @@ For an administrator account outside the demo, use Django's interactive command:
 | Variable | Purpose |
 | --- | --- |
 | `DATABASE_URL` | Hosted PostgreSQL connection URL; `POSTGRES_URL` is also accepted as a fallback. |
+| `DATABASE_URL_UNPOOLED` | Optional direct PostgreSQL connection for CI/test database lifecycle operations. The application uses the pooled URL. |
 | `DJANGO_SECRET_KEY` | Private, high-entropy Django signing key. Required on Vercel. |
 | `DJANGO_DEBUG` | Use `0` in deployed environments. |
 | `DJANGO_ALLOWED_HOSTS` | Optional comma-separated custom hostnames. Vercel application hosts and local development hosts are already supported. |
@@ -97,6 +100,8 @@ Generation is idempotent: a repeated invocation does not create another service 
 ```
 
 The test settings use an isolated in-memory database and fast test-only password hashing. They do not mutate the configured hosted database. Tests cover authentication and role boundaries, server-calculated fares, discounts, round-trip constraints, transactional booking behavior, reservation ownership and cancellation deadlines, schedule protection, support posting/replies/search, reporting, and cron authorization/idempotence.
+
+The delivered version passed all **56 tests on hosted Postgres**, including the competing last-seat booking test, with clean test database teardown. For PostgreSQL testing, use `--settings=config.ci_settings`; this creates and removes a separate `test_` database, preferring `DATABASE_URL_UNPOOLED` when available. The GitHub workflow runs against a disposable PostgreSQL service.
 
 Before deployment, also check production configuration with the real hosted environment loaded:
 

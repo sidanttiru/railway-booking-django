@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+LOCAL-ACCESS.txt
+ACCESS.md
+db.sqlite3
+*.sqlite3
+.venv/
+staticfiles/
+**/__pycache__/
+**/*.pyc
+.git/
+.vercel/
