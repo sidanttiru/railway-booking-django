@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ reservation.reference }} · Your ticket{% endblock %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">{{ reservation.get_trip_type_display|upper }}</p><h1>Your reservation</h1><p class="muted">Keep this reference handy: <strong>{{ reservation.reference }}</strong></p></div><div class="actions no-print"><a class="btn btn-secondary" href="{% url 'bookings:list' %}">My bookings</a><button class="btn btn-secondary" type="button" data-print>Print ticket</button></div></div>
+<section class="card ticket-summary"><span class="badge {% if reservation.status == 'cancelled' %}badge-danger{% endif %}">{{ reservation.get_status_display }}</span><h2>{{ reservation.passenger_name }}</h2><p>{{ reservation.get_passenger_type_display }} · Booked {{ reservation.created_at|date:"M j, Y, g:i A" }}</p><p class="total-fare">${{ reservation.total_fare|floatformat:2 }} <span class="muted">total fare</span></p>{% if reservation.cancelled_at %}<p>Cancelled {{ reservation.cancelled_at|date:"M j, Y, g:i A" }}. This ticket is no longer valid for travel.</p>{% endif %}</section>
+<div class="grid">
+{% for ticket in reservation.tickets.all %}
+<article class="card ticket"><p class="eyebrow">{% if ticket.leg == 1 %}OUTBOUND{% else %}RETURN{% endif %} · {{ ticket.schedule.line.name }}</p><h2>{{ ticket.origin.name }} to {{ ticket.destination.name }}</h2><p>{{ ticket.departure|date:"l, F j, Y" }}</p><div class="journey-times"><div><strong>{{ ticket.departure|date:"g:i A" }}</strong><span>{{ ticket.origin.code }}</span></div><div><strong>{{ ticket.arrival|date:"g:i A" }}</strong><span>{{ ticket.destination.code }}</span></div></div><hr><p>Train {{ ticket.schedule.train.number }} · {{ ticket.schedule.train.name }}</p><p>Passenger: {{ reservation.passenger_name }} · ${{ ticket.fare|floatformat:2 }}</p><p class="muted">Reference {{ reservation.reference }} · Leg {{ ticket.leg }}</p></article>
+{% endfor %}
+</div>
+{% if reservation.can_cancel %}<section class="card no-print"><h2>Plans changed?</h2><p>Cancel before the outbound departure to release every seat in this reservation. Cancellation applies to the entire reservation.</p><form method="post" action="{% url 'bookings:cancel' reservation.pk %}" data-confirm="Cancel this entire reservation?">{% csrf_token %}<button class="btn btn-danger" type="submit">Cancel reservation</button></form></section>{% elif reservation.status == 'confirmed' %}<p class="muted">Cancellation is closed because this journey has departed.</p>{% endif %}
+{% endblock %}

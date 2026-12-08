@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="auth-intro"><p class="eyebrow">WELCOME ABOARD</p><h1>Your next journey starts here.</h1><p class="muted">Book your seat, keep your tickets together, and travel with confidence.</p><div class="card"><strong>One account. Every journey.</strong><p class="muted">Customers, representatives, and administrators sign in here with their assigned account.</p></div></section>
+  <section class="card auth-card"><h2>Sign in to your account</h2><p class="muted">Enter your username and password.</p>
+    <form method="post">{% csrf_token %}{{ form.as_p }}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button class="btn" type="submit">Sign in</button></form>
+    <p class="muted">New here? <a href="{% url 'accounts:register' %}">Create an account</a></p>
+  </section>
+</div>
+{% endblock %}

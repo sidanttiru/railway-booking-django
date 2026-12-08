@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}My bookings{% endblock %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">YOUR TRAVEL, ORGANIZED</p><h1>My bookings</h1><p class="muted">Your upcoming trips, previous journeys, and cancelled reservations.</p></div><a class="btn" href="{% url 'trains:search' %}">Find a train</a></div>
+<h2>Current journeys <span class="badge">{{ current|length }}</span></h2>
+{% for reservation in current %}{% include "bookings/reservation_card.html" %}{% empty %}<div class="card empty-state"><h3>Your next journey starts here</h3><p class="muted">You have no current reservations. Search our departures to plan a trip.</p><a href="{% url 'trains:search' %}">Explore departures</a></div>{% endfor %}
+<h2>Past journeys <span class="badge">{{ past|length }}</span></h2>
+{% for reservation in past %}{% include "bookings/reservation_card.html" %}{% empty %}<p class="muted">Your completed journeys will appear here.</p>{% endfor %}
+<h2>Cancelled <span class="badge">{{ cancelled|length }}</span></h2>
+{% for reservation in cancelled %}{% include "bookings/reservation_card.html" %}{% empty %}<p class="muted">No cancelled reservations.</p>{% endfor %}
+{% endblock %}

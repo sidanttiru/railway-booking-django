@@ -1,0 +1,37 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103b46">
+  <meta name="description" content="Plan a journey, reserve your seat, and manage your railway travel with Railwise.">
+  <title>{% block title %}Your next journey{% endblock %} · Railwise</title>
+  <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'app.css' %}">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{% url 'home' %}" aria-label="Railwise home"><span class="brand-icon" aria-hidden="true">▥</span>railwise<span class="brand-period">.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="{% url 'trains:search' %}" {% if request.resolver_match.app_name == 'trains' %}aria-current="page"{% endif %}>Find a train</a>
+      {% if user.is_authenticated and user.effective_role == 'customer' %}<a href="{% url 'bookings:list' %}" {% if request.resolver_match.app_name == 'bookings' %}aria-current="page"{% endif %}>My journeys</a>{% endif %}
+      <a href="{% url 'support:list' %}" {% if request.resolver_match.app_name == 'support' %}aria-current="page"{% endif %}>Help & support</a>
+      {% if user.effective_role == 'rep' %}<a href="{% url 'trains:operations' %}">Operations</a><a href="{% url 'reports:roster' %}">Passenger roster</a>{% endif %}
+      {% if user.effective_role == 'admin' or user.is_superuser %}<a href="{% url 'reports:dashboard' %}">Reports</a><a href="{% url 'accounts:reps' %}">Representatives</a>{% endif %}
+    </nav>
+    <div class="account-nav">
+    {% if user.is_authenticated %}<span class="user-name">{{ user.first_name|default:user.username }} <span class="role-label">{% if user.is_superuser %}Administrator{% else %}{{ user.get_role_display }}{% endif %}</span></span><form action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}<button class="text-button" type="submit">Sign out</button></form>
+    {% else %}<a href="{% url 'accounts:login' %}">Sign in</a><a class="btn btn-small" href="{% url 'accounts:register' %}">Create account</a>{% endif %}
+    </div>
+  </div>
+</header>
+<main id="main" class="container">
+  {% if messages %}<div class="messages" aria-live="polite">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="site-footer"><div class="container footer-inner"><a class="brand" href="{% url 'home' %}">railwise<span class="brand-period">.</span></a><span>A better way to get there.</span><span>Railway booking system · All times Eastern · Fares in USD</span></div></footer>
+<script src="{% static 'app.js' %}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

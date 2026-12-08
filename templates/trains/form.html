@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="page-header"><div><div class="eyebrow">RAIL OPERATIONS</div><h1>{{ title }}</h1><p class="muted">{{ description }}</p></div><a href="{% url 'trains:operations' %}" class="btn btn-secondary">Back to operations</a></div>
+<section class="card form-card"><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">{{ button }}</button></form></section>
+{% endblock %}

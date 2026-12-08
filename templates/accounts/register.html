@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Create an account{% endblock %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">JOIN THE JOURNEY</p><h1>Create your account</h1><p class="muted">Save your bookings and get help from our railway team.</p></div></div>
+<section class="card form-card"><form method="post">{% csrf_token %}{{ form.as_p }}<div class="actions"><button class="btn" type="submit">Create account</button><a href="{% url 'accounts:login' %}">Already have an account? Sign in</a></div></form></section>
+{% endblock %}

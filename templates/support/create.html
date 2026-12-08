@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Ask a question{% endblock %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">CUSTOMER SUPPORT</p><h1>How can we help?</h1><p class="muted">Questions and replies are shared with signed-in users. Keep passwords and private information out of your post.</p></div></div>
+<section class="card form-card"><form method="post">{% csrf_token %}{{ form.as_p }}<div class="actions"><button class="btn" type="submit">Post question</button><a class="btn btn-secondary" href="{% url 'support:list' %}">Cancel</a></div></form></section>
+{% endblock %}

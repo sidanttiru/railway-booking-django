@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{% if representative %}Edit{% else %}Add{% endif %} representative{% endblock %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">ADMINISTRATION</p><h1>{% if representative %}Edit representative{% else %}Add representative{% endif %}</h1><p class="muted">Representative accounts can manage schedules and answer customer questions.</p></div></div>
+<section class="card form-card"><form method="post">{% csrf_token %}{{ form.as_p }}<div class="actions"><button class="btn" type="submit">Save representative</button><a class="btn btn-secondary" href="{% url 'accounts:reps' %}">Cancel</a></div></form></section>
+{% endblock %}

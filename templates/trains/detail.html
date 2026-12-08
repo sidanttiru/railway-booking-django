@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}{{ schedule.line.name }} · Train details{% endblock %}
+{% block content %}
+<div class="page-header"><div><div class="eyebrow">TRAIN DETAILS</div><h1>{{ schedule.line.name }}</h1><p class="muted">{{ schedule.train.name }} · Train {{ schedule.train.number }} · {{ schedule.get_direction_display }}</p></div><a class="btn btn-secondary" href="{% url 'trains:search' %}">Find another train</a></div>
+<div class="grid two-columns">
+<section class="card"><h2>Every stop along the way</h2><p class="muted">{{ schedule.departure|date:"l, F j, Y" }} · Eastern time</p><ol class="stop-list">{% for stop in stops %}<li><span><strong>{{ stop.station.name }}</strong><small class="muted">{{ stop.station.city }} · {{ stop.station.code }}</small></span><time>{{ stop.departure|date:"g:i A" }}{% if stop.departure.date != schedule.departure.date %}<small>{{ stop.departure|date:"M j" }}</small>{% endif %}</time></li>{% empty %}<li>No stops available.</li>{% endfor %}</ol></section>
+<section class="card"><h2>{% if journey %}Your selected journey{% else %}Fare information{% endif %}</h2>
+{% if journey %}<p>{{ journey.origin.name }} to {{ journey.destination.name }}</p><p class="fare">${{ journey.fare }}</p><p class="muted">Adult fare · {{ journey.stops_traveled }} stop{{ journey.stops_traveled|pluralize }}</p><a class="btn" href="{% url 'bookings:create' %}?schedule={{ schedule.pk }}&amp;origin={{ journey.origin.pk }}&amp;destination={{ journey.destination.pk }}">Book this journey</a>{% else %}<p class="fare">${{ schedule.line.base_fare }}</p><p class="muted">Full-line adult fare. Search your origin and destination for the exact segment fare.</p>{% endif %}
+<hr><h3>Travel discounts</h3><dl class="detail-list"><div><dt>Child</dt><dd>25% off</dd></div><div><dt>Senior</dt><dd>35% off</dd></div><div><dt>Disabled</dt><dd>50% off</dd></div></dl><p class="muted">Fares are calculated by stops traveled. Your final fare is confirmed before booking.</p></section>
+</div>
+{% endblock %}

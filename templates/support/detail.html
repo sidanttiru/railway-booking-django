@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ question.title }}{% endblock %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">CUSTOMER SUPPORT</p><h1>{{ question.title }}</h1><p class="muted">Asked by {{ question.author.display_name }} · {{ question.created_at|date:"M j, Y, g:i a" }}</p></div><a class="btn btn-secondary" href="{% url 'support:list' %}">All questions</a></div>
+<article class="card prose">{{ question.body|linebreaks }}</article>
+<h2>Replies</h2>
+{% for reply in replies %}<article class="card"><div class="split"><strong>{{ reply.author.display_name }} <span class="badge">Railway representative</span></strong><span class="muted">{{ reply.created_at|date:"M j, Y, g:i a" }}</span></div><div class="prose">{{ reply.body|linebreaks }}</div></article>{% empty %}<section class="card"><p class="muted">A representative has not replied yet. Check back here for an answer.</p></section>{% endfor %}
+{% if user.effective_role == 'rep' %}<section class="card form-card"><h2>Reply to this question</h2><form method="post" action="{% url 'support:reply' question.pk %}">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">Post reply</button></form></section>{% endif %}
+{% endblock %}

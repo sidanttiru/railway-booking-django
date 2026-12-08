@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Reserve your journey{% endblock %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">YOUR NEXT JOURNEY</p><h1>Reserve your seat</h1><p class="muted">Choose a passenger fare and a return, if you need one.</p></div><a class="btn btn-secondary" href="{% url 'trains:search' %}">Change departure</a></div>
+<div class="grid booking-layout">
+  <section class="card"><span class="badge">{{ outbound.line.name }}</span><h2>{{ journey.origin_stop.station.name }} to {{ journey.destination_stop.station.name }}</h2><p>{{ journey.departure|date:"l, F j, Y" }}</p><div class="journey-times"><div><strong>{{ journey.departure|date:"g:i A" }}</strong><span class="muted">Departure</span></div><div><strong>{{ journey.arrival|date:"g:i A" }}</strong><span class="muted">Arrival</span></div></div><hr><p>Train {{ outbound.train.number }} · {{ outbound.train.name }}</p><p>{{ journey.stops_traveled }} segment{{ journey.stops_traveled|pluralize }} · {{ journey.duration }}</p><h3>${{ journey.fare|floatformat:2 }} <small class="muted">outbound adult fare</small></h3><p class="muted">Child 25% off · Senior 35% off · Disabled 50% off. Discounts apply to each leg. Return fares are added separately.</p></section>
+  <section class="card"><h2>Passenger details</h2><form method="post" data-booking-form data-outbound-fare="{{ journey.fare }}">{% csrf_token %}{{ form.as_p }}<p><strong>Total fare: <output data-fare-preview aria-live="polite">${{ journey.fare|floatformat:2 }}</output></strong></p><p class="muted">No payment is collected for this demonstration. Confirm to issue your ticket.</p><button class="btn" type="submit">Confirm reservation</button></form></section>
+</div>
+{% endblock %}
+{% block scripts %}{{ form.return_fares|json_script:"return-fares" }}<script src="{% static 'bookings/booking.js' %}" defer></script>{% endblock %}

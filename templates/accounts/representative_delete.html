@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Delete representative{% endblock %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">ADMINISTRATION</p><h1>Delete representative</h1></div></div>
+<section class="card form-card"><h2>{{ representative.display_name }}</h2><p>Remove this representative account? If historical records refer to the account, it will be deactivated instead to preserve those records.</p><form method="post">{% csrf_token %}<div class="actions"><button class="btn btn-danger" type="submit">Delete representative</button><a class="btn btn-secondary" href="{% url 'accounts:reps' %}">Keep account</a></div></form></section>
+{% endblock %}

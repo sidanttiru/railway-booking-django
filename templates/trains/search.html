@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Find your train{% endblock %}
+{% block content %}
+<section class="journey-hero">
+  <div class="eyebrow">RAILWAY RESERVATIONS</div>
+  <h1>Your next stop<br><span>starts here.</span></h1>
+  <p>Find a train, choose your fare and travel with a little more ease.</p>
+  <div class="hero-meta"><span>{{ line_count }} regional lines</span><span>{{ station_count }} connected stations</span><span>One-way &amp; round trip</span></div>
+</section>
+<section class="card search-card" aria-labelledby="search-heading">
+  <div class="section-heading"><h2 id="search-heading">Where are you headed?</h2><span class="badge">Eastern time · USD</span></div>
+  <form method="get" class="search-form">
+    {{ form.non_field_errors }}
+    <div class="search-fields">
+      {% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}
+      <button class="btn" type="submit">Find trains</button>
+    </div>
+  </form>
+</section>
+{% if searched and form.is_valid %}
+<section class="results-section">
+  <div class="page-header"><div><div class="eyebrow">AVAILABLE JOURNEYS</div><h2>{{ journeys|length }} train{{ journeys|length|pluralize }} for your trip</h2></div><p class="muted">Adult fares shown. Discounts applied at booking.</p></div>
+  {% for journey in journeys %}
+  <article class="card train-result">
+    <div class="result-service"><span class="badge">{{ journey.schedule.line.name }}</span><span class="muted">Train {{ journey.schedule.train.number }} · {{ journey.schedule.get_direction_display }}</span></div>
+    <div class="result-route">
+      <div><strong class="time">{{ journey.departure|date:"g:i A" }}</strong><div>{{ journey.origin.name }}</div><small class="muted">{{ journey.departure|date:"D, M j" }}</small></div>
+      <div class="route-duration"><span>{{ journey.duration_minutes }} min</span><div class="route-rule"></div><small>{{ journey.stops_traveled }} stop{{ journey.stops_traveled|pluralize }}</small></div>
+      <div><strong class="time">{{ journey.arrival|date:"g:i A" }}</strong><div>{{ journey.destination.name }}</div><small class="muted">{{ journey.arrival|date:"D, M j" }}</small></div>
+      <div class="result-fare"><strong class="fare">${{ journey.fare }}</strong><small class="muted">per adult · one way</small></div>
+    </div>
+    <div class="result-actions"><a class="text-link" href="{% url 'trains:detail' journey.schedule.pk %}?origin={{ journey.origin.pk }}&amp;destination={{ journey.destination.pk }}">View stops &amp; details</a><a class="btn" href="{% url 'bookings:create' %}?schedule={{ journey.schedule.pk }}&amp;origin={{ journey.origin.pk }}&amp;destination={{ journey.destination.pk }}">Choose this train</a></div>
+  </article>
+  {% empty %}<div class="card empty-state"><h3>No trains on this route for that date</h3><p>Try another date or choose stations along the same line. For a return journey, switch your origin and destination.</p></div>{% endfor %}
+</section>
+{% elif not searched %}
+<div class="grid three-columns feature-grid">
+  <div class="card"><div class="feature-icon">01</div><h3>A fare for every traveler</h3><p class="muted">Save 25% for children, 35% for seniors or 50% with the disabled fare.</p></div>
+  <div class="card"><div class="feature-icon">02</div><h3>Your journey, your way</h3><p class="muted">Book a single journey or add a return train on the same line.</p></div>
+  <div class="card"><div class="feature-icon">03</div><h3>Plans can change</h3><p class="muted">View your tickets and cancel before your train departs.</p></div>
+</div>
+{% endif %}
+{% endblock %}

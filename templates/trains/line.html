@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{{ line.name }} · Route details{% endblock %}
+{% block content %}
+<div class="page-header"><div><div class="eyebrow">{% if can_manage %}ROUTE SETUP{% else %}THE RAIL NETWORK{% endif %}</div><h1>{{ line.name }}</h1><p class="muted">${{ line.base_fare }} full-line fare · {% if line.is_active %}Active{% else %}Inactive{% endif %}</p></div>{% if can_manage %}<a class="btn btn-secondary" href="{% url 'trains:operations' %}">Back to operations</a>{% else %}<a class="btn" href="{% url 'trains:search' %}">Find a train</a>{% endif %}</div>
+<div class="grid two-columns">
+<section class="card"><h2>Every stop on the line</h2><div class="table-wrap"><table><thead><tr><th>Order</th><th>Station</th><th>Minutes from start</th></tr></thead><tbody>{% for stop in stops %}<tr><td>{{ stop.sequence }}</td><td>{{ stop.station.name }}<br><small class="muted">{{ stop.station.city }}</small></td><td>{{ stop.offset_minutes }}</td></tr>{% empty %}<tr><td colspan="3">This route is being prepared.</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="card">
+{% if can_manage %}<h2>Add the next stop</h2>{% if locked %}<p class="muted">This line has schedules, so its route is fixed. Create a new line to introduce a different route.</p>{% else %}<p class="muted">Add stops in order. Begin at minute zero, then increase the time at each station.</p><form method="post" action="{% url 'trains:line_stop_add' line.pk %}">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">Add stop</button></form>{% endif %}
+{% else %}<h2>Travel your way</h2><p class="fare">${{ line.base_fare }}</p><p class="muted">Full-line adult fare. Pay for the stops you travel; your exact segment fare appears when you search.</p><dl class="detail-list"><div><dt>Child</dt><dd>25% off</dd></div><div><dt>Senior</dt><dd>35% off</dd></div><div><dt>Disabled</dt><dd>50% off</dd></div></dl><p class="muted">Trains run in both directions. Check your selected departure for times at each station.</p>{% endif %}
+</section>
+</div>
+{% endblock %}

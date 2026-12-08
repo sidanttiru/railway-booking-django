@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Delete schedule{% endblock %}
+{% block content %}<div class="page-header"><div><div class="eyebrow">RAIL OPERATIONS</div><h1>Delete this schedule?</h1></div></div><section class="card form-card"><p><strong>{{ schedule.line.name }}</strong> · {{ schedule.get_direction_display }}</p><p>Train {{ schedule.train.number }} · {{ schedule.departure|date:"M j, Y, g:i A" }}</p><p class="muted">This removes the schedule and its stop times. Only schedules with no reservations can be removed.</p><form method="post">{% csrf_token %}<div class="action-bar"><button type="submit" class="btn btn-danger">Delete schedule</button><a href="{% url 'trains:operations' %}" class="btn btn-secondary">Keep schedule</a></div></form></section>{% endblock %}
