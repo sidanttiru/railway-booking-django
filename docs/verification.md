@@ -1,6 +1,14 @@
 # Verification record
 
-Verified December 7, 2026 (America/New_York).
+Application verified December 7, 2026; repository and CI setup verified December 8, 2026 (America/New_York).
+
+## Repository and continuous integration
+
+- Private repository: https://github.com/sidanttiru/railway-booking-django
+- The source is pushed to `main`, and the Vercel project is connected to this repository for automatic deployments.
+- The `Django checks` workflow passed in GitHub Actions on Python 3.12 and 3.13 using PostgreSQL 17.
+- Saved ruleset: `Main branch review and CI`, targeting the default branch (`main`), with one required approval, stale-review dismissal, conversation resolution, both Python test checks, up-to-date branches, and blocks on force pushes and branch deletion.
+- GitHub reports that rulesets will not be enforced on this private repository under the current account plan until it is moved to a GitHub Team organization. The ruleset is saved, but enforcement is unavailable under that plan. No paid upgrade or repository visibility change was made.
 
 ## Deployment
 
@@ -8,7 +16,7 @@ Verified December 7, 2026 (America/New_York).
 - Platform: Vercel, `sid-15cc/railway-booking-django`.
 - Environment: production, READY. The handoff records the final deployment ID and source commit.
 - Database: dedicated Neon Postgres resource `railway-booking-db`, free plan, US East.
-- All initial migrations applied. Sample data: 17 stations, 3 transit lines, 4 trains, 540 generated schedules, 8 demo reservations, and answered support examples.
+- All initial migrations applied. Initial sample data: 17 stations, 3 transit lines, 4 trains, 540 generated schedules, 8 demo reservations, and answered support examples.
 - All three demonstration roles are active. Credentials are supplied separately, outside the repository.
 - Explicit `.vercelignore` exclusions keep environment files, local access credentials, local databases, caches, and generated static output out of deployment inputs. Demo passwords were rotated after verifying the source bundle.
 

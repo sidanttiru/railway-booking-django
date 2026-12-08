@@ -82,7 +82,9 @@ Administrator reports aggregate confirmed reservations by **booking creation dat
 
 `vercel.json` configures a single daily cron call to `/trains/cron/generate/`. The endpoint requires a constant-time-checked `Authorization: Bearer <CRON_SECRET>` header and rejects requests when the secret is missing. No browser login is substituted for the cron secret.
 
-Database migrations and initial seeding run as explicit setup commands against the intended database. Vercel deployment builds the Django function and collects static assets; application requests do not run migrations. The health endpoint checks database connectivity without exposing connection details. See the README and deployment handoff for setup commands and observed verification results.
+Database migrations and initial seeding run as explicit setup commands against the intended database. Vercel deployment builds the Django function and collects static assets; application requests do not run migrations. The health endpoint checks database connectivity without exposing connection details. `Start-Railwise.ps1` prepares a local installation, while `.env.example` documents the environment keys. The verification record contains the observed test and deployment results.
+
+The implementation was written from scratch in Python/Django. Feature and schema requirements reference the supplied outline and https://github.com/anthony-paulino/Transit-App; no Java/JSP source was copied.
 
 ## Verification
 

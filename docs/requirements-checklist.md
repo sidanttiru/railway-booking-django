@@ -15,7 +15,7 @@ This checklist maps all three pages of the supplied **Online Railway Booking Sys
 | Initial models and migrations | Checked-in migrations for the custom user and domain models. `makemigrations --check --dry-run` detects drift. |
 | Base template, styling, navigation | Shared `templates/base.html`, responsive static styles, and role-aware navigation. |
 | Sample stations, lines, schedules | `seed_railway` management command and rolling schedule generation. |
-| Repository and branch rules | Git project, CI workflow, and README contribution policy. Remote protection is a provider setting and must be verified separately. |
+| Repository and branch rules | Private GitHub repository, PostgreSQL CI workflow, and saved main-branch ruleset. The current GitHub plan does not enforce private-repository rulesets; see the verification record. |
 | Vercel serverless hosting | `config/wsgi.py`, `vercel.json`, `pyproject.toml`, environment configuration, and deployment handoff. |
 
 ## Person 1: accounts, support, testing, documentation
@@ -29,7 +29,7 @@ This checklist maps all three pages of the supplied **Online Railway Booking Sys
 | Representatives reply | Rep-only POST endpoint; reply author comes from the session. |
 | Admin add/edit/delete representatives | Admin-only forms and confirmation flow. Accounts with protected history are deactivated so historical replies remain intact. |
 | Shared styling and navigation | Base template plus per-role pages and shared form/table patterns. |
-| Tests and README | Domain test modules, CI checks, this traceability document, README, and demonstration guide. |
+| Tests and documentation | Domain test modules, CI checks, this traceability document, and demonstration guide. |
 
 ## Person 2: schedules and operations
 
@@ -78,7 +78,7 @@ This checklist maps all three pages of the supplied **Online Railway Booking Sys
 | No real employee SSNs | No SSN field is collected or stored. |
 | Avoid schedule generation on database connect | Explicit authenticated cron endpoint and management command, no connection hook. |
 | Generate several days ahead | At least 14 days, idempotent line/departure/direction keys. |
-| Original-code reuse and attribution | Written from scratch in Django; README credits the outline and reference repository. |
+| Original-code reuse and attribution | Written from scratch in Django; architecture documentation credits the outline and reference repository. |
 
 ## Verification commands
 

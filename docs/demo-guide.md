@@ -1,13 +1,13 @@
 # Demonstration guide
 
-Use the deployed URL from the final handoff or run the project locally following the README. The generated accounts and private passwords are in the sibling `ACCESS.md` deliverable. Do not project or publish that file while presenting the application.
+Use https://railway-booking-django.vercel.app or run `Start-Railwise.ps1` from the project directory for a local installation. The generated accounts and private passwords are in the sibling `ACCESS.md` deliverable. Do not project or publish that file while presenting the application.
 
 The application uses the `America/New_York` timezone for railway times. Select tomorrow, or another date within the rolling sample timetable, so booking and cancellation are available during the demonstration.
 
 ## Prepare the demonstration
 
 1. Confirm `/health/` returns `status: ok` and `database: connected`.
-2. Open the home page and inspect the available stations and lines. If running a fresh copy, choose the three private `DEMO_*_PASSWORD` settings described in the README, then run `migrate`, `seed_railway`, and `bootstrap_demo` first. The demo usernames are `customer`, `rep`, and `admin`; the provided installation already has generated passwords in `ACCESS.md`.
+2. Open the home page and inspect the available stations and lines. A fresh local installation can be initialized with `Start-Railwise.ps1`. For manual setup, configure the three private `DEMO_*_PASSWORD` values in `.env.local`, then run `manage.py migrate` and `manage.py bootstrap_demo`. The demo usernames are `customer`, `rep`, and `admin`; the hosted installation already has generated passwords in `ACCESS.md`.
 3. Use separate browser sessions or sign out between the customer, representative, and administrator portions. The role shown in the navigation should match the account being demonstrated.
 4. Keep one upcoming booking uncancelled for passenger and sales reporting, and use another reservation to demonstrate cancellation.
 
@@ -59,6 +59,6 @@ The tests exercise role boundaries, posted privilege/author fields, fare tamperi
 
 ## Refresh sample services
 
-The deployment's daily Vercel Cron job runs at **09:00 UTC** and creates a rolling 14-day schedule horizon. Generation is idempotent. For a fresh local demonstration, use the sample-data management command from the README to ensure future schedules exist; there is no need to restart the app to trigger generation.
+The deployment's daily Vercel Cron job runs at **09:00 UTC** and creates a rolling 14-day schedule horizon. Generation is idempotent. For a local demonstration, run `python manage.py generate_schedules` to ensure future schedules exist; there is no need to restart the app to trigger generation.
 
 After presenting, remove any throwaway data that is no longer needed through the permitted application flows. Retain referenced bookings and support history so reports and past tickets remain consistent.
