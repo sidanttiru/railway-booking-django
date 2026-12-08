@@ -19,7 +19,7 @@ Our team rebuilt this from an older JSP, Java (JDBC) and MySQL transit app. We k
 ## Tech stack
 
 - **Backend:** Django with server-rendered templates
-- **Database:** hosted PostgreSQL (Neon through Vercel)
+- **Database:** hosted PostgreSQL
 - **Auth:** Django's built-in authentication with one custom user model, a `role` field (customer, rep or admin), and role-check decorators
 - **Hosting:** Vercel, running Django as a serverless function
 - **Scheduled jobs:** Vercel Cron calls a protected endpoint once a day to generate upcoming schedules
@@ -66,7 +66,7 @@ Start-Railwise.ps1   Starts the app locally on Windows
 
 ## Run it locally
 
-You need Python 3.11+ and a PostgreSQL database, local or hosted.
+You need Python 3 (the version is set in `pyproject.toml`) and a PostgreSQL database, local or hosted.
 
 ```bash
 git clone https://github.com/sidanttiru/railway-booking-django.git
@@ -84,29 +84,11 @@ python manage.py runserver
 
 Open http://127.0.0.1:8000.
 
-On Windows, `.\Start-Railwise.ps1` sets up and starts the app in one step.
+On Windows, you can start the app with `.\Start-Railwise.ps1`.
 
 ### Environment variables
 
-`.env.example` lists every variable. The main ones:
-
-| Variable | Purpose |
-|---|---|
-| `SECRET_KEY` | Django secret key |
-| `DEBUG` | `True` locally, `False` in production |
-| `DATABASE_URL` | Postgres connection string |
-| `ALLOWED_HOSTS` | Hostnames the app serves |
-| `CRON_SECRET` | Secret the schedule-generation endpoint checks before it runs |
-
-Keep `.env` out of git.
-
-### Sample data
-
-Load sample stations, lines and schedules so search returns results:
-
-```bash
-# TODO: replace with the real command, e.g. python manage.py seed_data
-```
+`.env.example` lists every variable the app needs, including the database connection string and Django secret key. Copy it to `.env` and fill in your values. Keep `.env` out of git.
 
 ## Tests
 
@@ -114,12 +96,12 @@ Load sample stations, lines and schedules so search returns results:
 python manage.py test
 ```
 
-GitHub Actions runs the same suite on every push.
+GitHub Actions workflows live in `.github/workflows/`.
 
 ## Deploy to Vercel
 
 1. Import the repo into Vercel.
-2. Add the environment variables in the Vercel project settings. Point `DATABASE_URL` at a hosted Postgres database, since Vercel can't reach `localhost`.
+2. Add the environment variables in the Vercel project settings. Use a hosted Postgres database, since Vercel can't reach `localhost`.
 3. Deploy. `vercel.json` handles the build, routing and daily cron job.
 4. Run migrations against the production database.
 
