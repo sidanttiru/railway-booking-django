@@ -44,6 +44,13 @@ erDiagram
 
 Database constraints enforce positive train capacity and line fares, unique line/departure/direction services, unique ordered stops, one ticket per reservation leg, valid ticket station order and nonnegative fares. Model validation and the application services enforce the remaining relationships.
 
+## Submission artifacts
+
+- [`schema.sql`](../schema.sql) contains the PostgreSQL table, key, constraint and index definitions for the application and Django's authentication, administration, session and migration tables. It contains no application records, account credentials or connection details.
+- [`Railwise_ER_Diagram.pdf`](../Railwise_ER_Diagram.pdf) contains the supplied diagram of the 11 application entities and their 14 foreign-key relationships, with its surrounding header, legend and footer removed. Django's framework tables are omitted from the diagram.
+
+The SQL is a schema-only snapshot for submission and inspection. It can recreate the structure in an empty PostgreSQL database/schema. For normal application installation, run `python manage.py migrate` rather than importing the snapshot: migration-history rows and seed data are not included in the SQL. Django models and migrations remain the source of truth.
+
 ## Roles and write boundaries
 
 | Role | Main capabilities |
