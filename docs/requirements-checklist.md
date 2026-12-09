@@ -15,7 +15,7 @@ This checklist maps all three pages of the supplied **Online Railway Booking Sys
 | Initial models and migrations | Checked-in migrations for the custom user and domain models. `makemigrations --check --dry-run` detects drift. |
 | Base template, styling, navigation | Shared `templates/base.html`, responsive static styles, and role-aware navigation. |
 | Sample stations, lines, schedules | `seed_railway` management command and rolling schedule generation. |
-| Repository and branch rules | Private GitHub repository, PostgreSQL CI workflow, and saved main-branch ruleset. The current GitHub plan does not enforce private-repository rulesets; see the verification record. |
+| Repository and branch rules | GitHub repository, PostgreSQL CI workflow, and saved main-branch ruleset. The verification record documents the account-plan and repository-visibility conditions affecting enforcement. |
 | Vercel serverless hosting | `config/wsgi.py`, `vercel.json`, `pyproject.toml`, environment configuration, and deployment handoff. |
 
 ## Person 1: accounts, support, testing, documentation

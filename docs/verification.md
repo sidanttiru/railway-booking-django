@@ -48,3 +48,21 @@ Additional HTTPS form tests against the production URL used actual CSRF cookies 
 The test suite separately covers denied role/ownership access, invalid returns, discounts, atomic rollback, full trains, schedule history protection, reports, representative CRUD, bootstrap idempotency, and concurrent last-seat requests.
 
 Temporary QA accounts and records are removed during final handoff. Sample customer history remains available for demonstrating reports and current/past bookings.
+
+## Final-deliverable review - December 9, 2026
+
+The final review used the team's supplied seven-item submission checklist and confirmed the three contribution assignments with the team.
+
+| Deliverable/check | Observed result |
+| --- | --- |
+| Public application and database | Homepage HTTP 200; `/health/` returned `status: ok` and `database: connected`. |
+| Demo login details | All three passwords in the separate private access file matched the active accounts; each account signed in over HTTPS and reached its role-specific workspace with HTTP 200. |
+| ER diagram | One-page PDF contains all 11 application entities corresponding to the 14 model foreign keys. Surrounding headings, legend and notes were removed while preserving vector paths and selectable labels. |
+| SQL schema | `schema.sql` recreated 20 tables, 106 columns, 180 constraints and 73 indexes in an isolated PostgreSQL schema. These definitions matched the actual hosted database. The temporary schema was rolled back after comparison. The snapshot contains no application records or credentials. |
+| README sections | Includes purpose/audience, local setup, database reads/writes and booking transaction, the three-person team's additional-feature applicability, and the requested AI-use disclosure. |
+| Fresh local setup | In a separate local directory: environment helper, migrations, sample-data bootstrap, Django checks and migration-drift check passed. All three generated local demo logins and their workspaces passed; sample data was present. This quick-start check used the documented local SQLite fallback. |
+| Local regression suite | 56 tests discovered; 55 passed and the PostgreSQL-only concurrency test was skipped under isolated SQLite settings. The earlier complete PostgreSQL result is recorded above. |
+| Team contribution summary | `docs/team-contributions.md` contains one paragraph each for Sidant, Irving and Akshay, using the assignments confirmed by the team. |
+| Presentation slides | The team reported that its slides are available separately. Their PDF was not inspected in this review. |
+
+The `final` Git tag identifies the completed README/contribution revision used for the final demonstration. Demo passwords are supplied separately for Canvas and remain outside the repository.
